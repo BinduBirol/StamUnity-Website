@@ -1,4 +1,4 @@
-import type { CommunityStats } from "@/types/community";
+ import type { CommunityStats } from "@/types/community";
 import { formatCompact, formatDateTime, formatNumber } from "@/lib/format";
 import { Panel } from "@/components/community/Panel";
 import { TrendBars } from "@/components/community/TrendBars";
