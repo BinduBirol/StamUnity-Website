@@ -12,14 +12,15 @@ export const siteConfig = {
     "StamUnity is a global online community for people who stutter and their supporters. Join voice chats, practise speaking, share experiences and grow together — without pressure to speak perfectly.",
   url: rawSiteUrl.replace(/\/+$/, ""),
   discordInviteUrl:
-    process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ?? "https://discord.gg/INSERT-INVITE-CODE",
+    process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ?? "https://discord.gg/NBnm5cnU8K",
   communityApiUrl: process.env.NEXT_PUBLIC_COMMUNITY_API_URL ?? "",
   locale: "en",
   social: {
     // Placeholders — replace with real profile URLs when they exist.
-    x: "#",
-    instagram: "#",
-    youtube: "#",
+    fbgroup: "https://www.facebook.com/groups/stamunity",
+    fbpage: "https://www.facebook.com/StamUnity",
+    instagram: "https://www.instagram.com/stamunity/",
+    youtube: "https://www.youtube.com/@stamunity",
   },
 } as const;
 

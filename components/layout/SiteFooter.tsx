@@ -5,7 +5,8 @@ import { JoinButton } from "@/components/ui/JoinButton";
 import { Logo } from "@/components/layout/Logo";
 
 const socials = [
-  { label: "X", href: siteConfig.social.x },
+  { label: "Facebook Group", href: siteConfig.social.fbgroup },
+  { label: "Facebook Page", href: siteConfig.social.fbpage },
   { label: "Instagram", href: siteConfig.social.instagram },
   { label: "YouTube", href: siteConfig.social.youtube },
 ] as const;

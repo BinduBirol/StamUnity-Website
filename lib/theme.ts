@@ -1,11 +1,11 @@
 /**
  * Theme model: "system" follows the OS, "light" and "dark" are explicit.
- * The default for first-time visitors is light (change DEFAULT_THEME to "system" to follow the OS instead).
+ * The default for first-time visitors follows the OS.
  */
 export type Theme = "system" | "light" | "dark";
 
 export const THEME_STORAGE_KEY = "stamunity-theme";
-export const DEFAULT_THEME: Theme = "light";
+export const DEFAULT_THEME: Theme = "system";
 
 export function isTheme(value: unknown): value is Theme {
   return value === "system" || value === "light" || value === "dark";
