@@ -34,6 +34,8 @@
   --animate-speak: speak 1.8s ease-out infinite;
   --animate-typing: typing 1.2s ease-in-out infinite;
   --animate-spin-slow: spin-slow 90s linear infinite;
+  --animate-orbit: spin-slow 60s linear infinite;
+  --animate-orbit-reverse: spin-slow 80s linear infinite reverse;
 
   @keyframes fade-up {
     from {

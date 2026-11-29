@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -8,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { JoinButton } from "@/components/ui/JoinButton";
 import { SpeakingIndicator } from "@/components/ui/SpeakingIndicator";
 import { Waveform } from "@/components/ui/Waveform";
+import { HeroLogoStage } from "@/components/sections/HeroLogoStage";
 import { getDiscordLiveStats } from "@/lib/discord";
 import { siteConfig } from "@/lib/site";
 
@@ -80,28 +80,7 @@ export async function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="relative flex aspect-square items-center justify-center rounded-[2rem] border border-line bg-surface p-10 shadow-xl shadow-brand-900/5 sm:p-14 dark:shadow-none">
-            {/* Soft glow in the logo colours behind the mark. */}
-            <div
-              aria-hidden
-              className="absolute inset-6 rounded-full opacity-60 blur-3xl dark:opacity-40"
-              style={{
-                background:
-                  "radial-gradient(circle at 30% 30%, rgb(63 141 223 / 0.35), transparent 60%), radial-gradient(circle at 75% 70%, rgb(113 105 217 / 0.3), transparent 60%), radial-gradient(circle at 70% 25%, rgb(53 185 189 / 0.28), transparent 55%)",
-              }}
-            />
-            <div className="animate-spin-slow relative w-full" style={{ transformOrigin: "50.5% 51%" }}>
-              <Image
-                src="/logo-mark.png"
-                alt="StamUnity logo: five colourful figures in a circle shaped like a speech bubble"
-                width={768}
-                height={768}
-                priority
-                sizes="(min-width: 1024px) 480px, 90vw"
-                className="h-auto w-full"
-              />
-            </div>
-          </div>
+          <HeroLogoStage />
 
           {onlineMembers !== null && (
             <CardLink
