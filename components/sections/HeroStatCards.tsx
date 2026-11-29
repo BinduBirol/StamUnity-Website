@@ -143,10 +143,10 @@ export function HeroStatCards({ initial }: { initial: DiscordLiveStats }) {
         floatDelay="-2.5s"
       />
       <StatCard
-        ariaLabel={`${voiceCount} in voice`}
+        ariaLabel={`${voiceCount} practicing`}
         icon={<Mic className="size-3.5" />}
         value={voiceCount.toLocaleString("en")}
-        caption="In voice"
+        caption="Practicing"
         motion="ring"
         active={voiceCount > 0}
         className="accent-violet bottom-8 -right-3 sm:-right-6"
