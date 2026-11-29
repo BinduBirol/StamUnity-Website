@@ -40,13 +40,19 @@ export async function Hero() {
         <div className="animate-fade-up">
           <Badge>Global · Multilingual · Hosted on Discord</Badge>
 
-          <h1 id="hero-title" className="mt-6 text-5xl font-extrabold sm:text-6xl lg:text-7xl">
-            <span className="block">Your Voice.</span>
-            <span className="text-gradient block">Your Pace.</span>
-            <span className="block">Your Community.</span>
+          <h1 id="hero-title" className="mt-6 text-6xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+            <span className="animate-fade-up block" style={{ animationDelay: "0.05s" }}>
+              Stutter.
+            </span>
+            <span className="animate-fade-up text-gradient block pb-1" style={{ animationDelay: "0.2s" }}>
+              Speak.
+            </span>
+            <span className="animate-fade-up text-gradient-warm block pb-1" style={{ animationDelay: "0.35s" }}>
+              Connect.
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
             A global community where people who stutter can connect, practise speaking, share
             experiences and grow together — without pressure to speak perfectly.
           </p>
@@ -63,33 +69,54 @@ export async function Hero() {
             </ButtonLink>
           </div>
 
-          <p className="mt-6 text-sm text-muted">
-            Listening is always welcome — join with your microphone off if you like.
-          </p>
+          <ul className="mt-7 flex flex-wrap gap-2 text-sm text-muted">
+            {["Listening is always welcome", "Join with your mic off if you like"].map((note) => (
+              <li key={note} className="rounded-full border border-line bg-surface/70 px-3 py-1">
+                {note}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative flex aspect-square items-center justify-center rounded-[2rem] border border-line bg-surface p-10 shadow-xl shadow-brand-900/5 sm:p-14 dark:shadow-none">
-            <Image
-              src="/logo-mark.png"
-              alt="StamUnity logo: five colourful figures in a circle around a speech bubble"
-              width={512}
-              height={512}
-              priority
-              className="h-auto w-full"
+            {/* Soft glow in the logo colours behind the mark. */}
+            <div
+              aria-hidden
+              className="absolute inset-6 rounded-full opacity-60 blur-3xl dark:opacity-40"
+              style={{
+                background:
+                  "radial-gradient(circle at 30% 30%, rgb(63 141 223 / 0.35), transparent 60%), radial-gradient(circle at 75% 70%, rgb(113 105 217 / 0.3), transparent 60%), radial-gradient(circle at 70% 25%, rgb(53 185 189 / 0.28), transparent 55%)",
+              }}
             />
+            <div className="animate-spin-slow relative w-full" style={{ transformOrigin: "50.5% 51%" }}>
+              <Image
+                src="/logo-mark.png"
+                alt="StamUnity logo: five colourful figures in a circle shaped like a speech bubble"
+                width={768}
+                height={768}
+                priority
+                sizes="(min-width: 1024px) 480px, 90vw"
+                className="h-auto w-full"
+              />
+            </div>
           </div>
 
           {onlineMembers !== null && (
             <CardLink
-              label={`${onlineMembers.toLocaleString("en")} online now`}
-              className="top-6 -left-3 animate-float p-4 sm:-left-8"
+              label={`${onlineMembers.toLocaleString("en")} active`}
+              className="top-6 -left-3 w-48 animate-float p-4 sm:-left-8 sm:w-52"
             >
               <p className="flex items-center gap-2 text-sm font-semibold">
-                {onlineActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
-                {onlineMembers.toLocaleString("en")} online now
+                {onlineActive && (
+                  <span aria-hidden className="relative flex size-2">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-teal-500/60" />
+                    <span className="relative size-2 rounded-full bg-teal-500" />
+                  </span>
+                )}
+                {onlineMembers.toLocaleString("en")} active
               </p>
-              <Waveform className="mt-3" active={onlineActive} />
+              <Waveform fill className="mt-3" active={onlineActive} />
             </CardLink>
           )}
 
