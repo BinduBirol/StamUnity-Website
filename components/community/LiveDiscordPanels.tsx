@@ -2,7 +2,6 @@ import { Mic, Users } from "lucide-react";
 import { getDiscordLiveStats } from "@/lib/discord";
 import { formatNumber } from "@/lib/format";
 import { Badge } from "@/components/ui/Badge";
-import { Waveform } from "@/components/ui/Waveform";
 import { Panel } from "@/components/community/Panel";
 
 const liveBadge = (
@@ -41,15 +40,10 @@ export async function LiveDiscordPanels() {
             <p className="text-sm text-muted">Voice status isn’t available right now. Check back soon.</p>
           ) : (
             <>
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-4xl font-bold tracking-tight">{formatNumber(inVoice)}</p>
-                  <p className="mt-1 text-sm text-muted">
-                    {voiceActive ? "talking together now" : "No one is in a voice room right now"}
-                  </p>
-                </div>
-                <Waveform active={voiceActive} />
-              </div>
+              <p className="text-4xl font-bold tracking-tight">{formatNumber(inVoice)}</p>
+              <p className="mt-1 text-sm text-muted">
+                {voiceActive ? "talking together now" : "No one is in a voice room right now"}
+              </p>
               {voiceActive && (
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label="Voice rooms in use">
                   {voiceChannels.map((channel) => (
