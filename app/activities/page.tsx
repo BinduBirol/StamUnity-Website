@@ -27,7 +27,7 @@ export default function ActivitiesPage() {
       />
 
       <Container className="py-8 sm:py-12">
-        {activities.map(({ slug, title, description, details, goodFor, icon: Icon, accent, screenshot }, index) => (
+        {activities.map(({ slug, title, description, details, goodFor, icon: Icon, accent, screenshots }, index) => (
           <article
             key={slug}
             id={slug}
@@ -64,25 +64,39 @@ export default function ActivitiesPage() {
                 <span className="font-semibold">Good for: </span>
                 <span className="text-muted">{goodFor}</span>
               </p>
-
-              {screenshot && (
-                <figure className="mt-8">
-                  <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-lg shadow-brand-900/10 dark:shadow-none">
-                    <Image
-                      src={screenshot.src}
-                      alt={screenshot.alt}
-                      width={screenshot.width}
-                      height={screenshot.height}
-                      sizes="(min-width: 1024px) 600px, 100vw"
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  {screenshot.caption && (
-                    <figcaption className="mt-3 text-center text-sm text-muted">{screenshot.caption}</figcaption>
-                  )}
-                </figure>
-              )}
             </div>
+
+            {screenshots && screenshots.length > 0 && (
+              <div
+                className={
+                  screenshots.length > 1
+                    ? "grid items-start gap-6 md:grid-cols-2 lg:col-span-2"
+                    : "lg:col-span-2"
+                }
+              >
+                {screenshots.map((shot) => (
+                  <figure
+                    key={shot.src}
+                    className="mx-auto w-full"
+                    style={screenshots.length > 1 ? undefined : { maxWidth: shot.width }}
+                  >
+                    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-lg shadow-brand-900/10 dark:shadow-none">
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes={screenshots.length > 1 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1024px) 700px, 100vw"}
+                        className="h-auto w-full"
+                      />
+                    </div>
+                    {shot.caption && (
+                      <figcaption className="mt-3 text-center text-sm text-muted">{shot.caption}</figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            )}
           </article>
         ))}
 
