@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { JoinButton } from "@/components/ui/JoinButton";
 import { SpeakingIndicator } from "@/components/ui/SpeakingIndicator";
+import { Waveform } from "@/components/ui/Waveform";
 import { getDiscordLiveStats } from "@/lib/discord";
 import { siteConfig } from "@/lib/site";
 
@@ -131,6 +132,7 @@ export async function Hero() {
                 <p className="text-base leading-tight font-bold">{voiceCount.toLocaleString("en")} in voice</p>
                 <p className="text-xs text-muted">talking now</p>
               </div>
+              <Waveform className="ml-1" />
             </CardLink>
           )}
 
