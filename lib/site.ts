@@ -3,7 +3,7 @@
  * (see .env.example) so nothing is hard-coded across components.
  */
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://stamunity.example.com";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.stamunity.workers.dev";
 
 export const siteConfig = {
   name: "StamUnity",
