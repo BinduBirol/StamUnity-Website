@@ -1,12 +1,16 @@
 import Image from "next/image";
-import { ArrowRight, Clock } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { JoinButton } from "@/components/ui/JoinButton";
 import { Waveform } from "@/components/ui/Waveform";
+import { getDiscordLiveStats } from "@/lib/discord";
 
-export function Hero() {
+export async function Hero() {
+  const { totalMembers, inVoice } = await getDiscordLiveStats();
+  const voiceActive = (inVoice ?? 0) > 0;
+
   return (
     <section aria-labelledby="hero-title" className="bg-wash relative overflow-hidden">
       <Container className="grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
@@ -54,16 +58,21 @@ export function Hero() {
           </div>
 
           <div className="absolute top-6 -left-3 animate-float rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-brand-900/10 sm:-left-8 dark:shadow-none">
-            <p className="text-xs font-semibold text-muted">Voice room</p>
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
+              {voiceActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
+              Voice room{voiceActive ? ` · ${inVoice} talking now` : ""}
+            </p>
             <p className="mt-0.5 text-sm font-semibold">Open conversation</p>
-            <Waveform className="mt-3" />
+            <Waveform className="mt-3" active={voiceActive} />
           </div>
 
           <div className="accent-teal absolute -right-3 bottom-8 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg shadow-brand-900/10 sm:-right-6 dark:shadow-none">
             <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">
-              <Clock aria-hidden className="size-4" />
+              <Users aria-hidden className="size-4" />
             </span>
-            <p className="text-base font-bold">Take your time.</p>
+            <p className="text-base font-bold">
+              {totalMembers === null ? "Take your time." : `${totalMembers.toLocaleString("en")} members`}
+            </p>
           </div>
         </div>
       </Container>

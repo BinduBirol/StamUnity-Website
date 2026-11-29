@@ -14,17 +14,22 @@ const bars = [
 ];
 
 /**
- * Decorative animated sound-wave in the logo's five colours.
+ * Decorative sound-wave in the logo's five colours. Animated by default; pass
+ * `active={false}` for a flat, resting wave (e.g. nobody is in the voice room).
  * Hidden from assistive tech; motion stops for reduced-motion users.
  */
-export function Waveform({ className }: { className?: string }) {
+export function Waveform({ className, active = true }: { className?: string; active?: boolean }) {
   return (
     <div aria-hidden className={cn("flex h-8 items-center gap-[3px]", className)}>
       {bars.map((bar, index) => (
         <span
           key={index}
-          className={cn("w-[3px] origin-center animate-wave rounded-full", bar.color)}
-          style={{ height: `${bar.h}%`, animationDelay: `${index * 0.12}s` }}
+          className={cn(
+            "w-[3px] origin-center rounded-full",
+            active ? "animate-wave" : "opacity-40",
+            bar.color,
+          )}
+          style={active ? { height: `${bar.h}%`, animationDelay: `${index * 0.12}s` } : { height: "20%" }}
         />
       ))}
     </div>
