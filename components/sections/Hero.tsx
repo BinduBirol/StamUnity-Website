@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -7,11 +8,31 @@ import { JoinButton } from "@/components/ui/JoinButton";
 import { SpeakingIndicator } from "@/components/ui/SpeakingIndicator";
 import { Waveform } from "@/components/ui/Waveform";
 import { getDiscordLiveStats } from "@/lib/discord";
+import { siteConfig } from "@/lib/site";
+
+const cardLink =
+  "group absolute rounded-2xl border border-line bg-surface shadow-lg shadow-brand-900/10 transition-shadow hover:shadow-xl hover:shadow-brand-900/20 focus-visible:rounded-2xl dark:shadow-none";
+
+function CardLink({ label, className, style, children }: { label: string; className?: string; style?: CSSProperties; children: ReactNode }) {
+  return (
+    <a
+      href={siteConfig.discordInviteUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} (opens the StamUnity Discord invite in a new tab)`}
+      className={`${cardLink} ${className ?? ""}`}
+      style={style}
+    >
+      {children}
+    </a>
+  );
+}
 
 export async function Hero() {
   const { totalMembers, onlineMembers, inVoice } = await getDiscordLiveStats();
   const onlineActive = (onlineMembers ?? 0) > 0;
-  const voiceActive = (inVoice ?? 0) > 0;
+  const voiceCount = inVoice ?? 0;
+  const voiceActive = voiceCount > 0;
 
   return (
     <section aria-labelledby="hero-title" className="bg-wash relative overflow-hidden">
@@ -59,39 +80,44 @@ export async function Hero() {
             />
           </div>
 
-          <div className="absolute top-6 -left-3 animate-float rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-brand-900/10 sm:-left-8 dark:shadow-none">
-            <p className="text-xs font-semibold text-muted">Voice room</p>
-            <p className="mt-0.5 text-sm font-semibold">Open conversation</p>
-            {onlineMembers !== null && (
-              <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-muted">
-                {onlineActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
-                {onlineMembers.toLocaleString("en")} online
-              </p>
-            )}
-            <Waveform className="mt-3" active={onlineActive} />
-          </div>
-
-          {inVoice !== null && (
-            <div
-              className="accent-violet absolute top-10 -right-3 flex animate-float items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg shadow-brand-900/10 sm:-right-6 dark:shadow-none"
-              style={{ animationDelay: "-3s" }}
+          {onlineMembers !== null && (
+            <CardLink
+              label={`${onlineMembers.toLocaleString("en")} online now`}
+              className="top-6 -left-3 animate-float p-4 sm:-left-8"
             >
-              <SpeakingIndicator active={voiceActive} />
-              <div>
-                <p className="text-base leading-tight font-bold">{inVoice.toLocaleString("en")} in voice</p>
-                <p className="text-xs text-muted">{voiceActive ? "talking now" : "rooms are quiet"}</p>
-              </div>
-            </div>
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                {onlineActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
+                {onlineMembers.toLocaleString("en")} online now
+              </p>
+              <Waveform className="mt-3" active={onlineActive} />
+            </CardLink>
           )}
 
-          <div className="accent-teal absolute -right-3 bottom-8 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg shadow-brand-900/10 sm:-right-6 dark:shadow-none">
+          {voiceActive && (
+            <CardLink
+              label={`${voiceCount} in voice`}
+              className="accent-violet top-10 -right-3 flex animate-float items-center gap-3 px-4 py-3 sm:-right-6"
+              style={{ animationDelay: "-3s" }}
+            >
+              <SpeakingIndicator active />
+              <div>
+                <p className="text-base leading-tight font-bold">{voiceCount.toLocaleString("en")} in voice</p>
+                <p className="text-xs text-muted">talking now</p>
+              </div>
+            </CardLink>
+          )}
+
+          <CardLink
+            label={totalMembers === null ? "Join the community" : `${totalMembers.toLocaleString("en")} members`}
+            className="accent-teal -right-3 bottom-8 flex items-center gap-3 px-4 py-3 sm:-right-6"
+          >
             <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">
               <Users aria-hidden className="size-4" />
             </span>
             <p className="text-base font-bold">
               {totalMembers === null ? "Take your time." : `${totalMembers.toLocaleString("en")} members`}
             </p>
-          </div>
+          </CardLink>
         </div>
       </Container>
     </section>
