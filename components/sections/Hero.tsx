@@ -32,13 +32,17 @@ interface StatCardProps {
   icon: ReactNode;
   value: string;
   caption: string;
+  /** How the icon moves: a heartbeat, an expanding ring, or a slow breathe. */
+  motion: "beat" | "ring" | "breathe";
+  /** Icon only moves while there is something live to show. */
+  active: boolean;
   /** Position + accent classes, e.g. "accent-teal top-6 -left-3". */
   className: string;
   floatDelay: string;
 }
 
 /** One compact live-stat card: icon in a soft circle, the number, and a small label. */
-function StatCard({ ariaLabel, icon, value, caption, className, floatDelay }: StatCardProps) {
+function StatCard({ ariaLabel, icon, value, caption, motion, active, className, floatDelay }: StatCardProps) {
   return (
     <CardLink
       label={ariaLabel}
@@ -46,11 +50,15 @@ function StatCard({ ariaLabel, icon, value, caption, className, floatDelay }: St
       style={{ animationDelay: floatDelay }}
     >
       <div className="flex items-center gap-2.5">
-        <span
-          aria-hidden
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"
-        >
-          {icon}
+        <span aria-hidden className="relative flex size-8 shrink-0 items-center justify-center">
+          {active && motion === "ring" && <span className="absolute inset-0 animate-ring rounded-full bg-accent/40" />}
+          <span
+            className={`relative flex size-8 items-center justify-center rounded-full bg-accent-soft text-accent ${
+              active && motion === "beat" ? "animate-beat" : active && motion === "breathe" ? "animate-breathe" : ""
+            }`}
+          >
+            {icon}
+          </span>
         </span>
         <div>
           <p className="text-xl leading-none font-extrabold tabular-nums">{value}</p>
@@ -120,6 +128,8 @@ export async function Hero() {
             icon={<Activity className="size-3.5" />}
             value={fmt(onlineMembers)}
             caption="Online now"
+            motion="beat"
+            active={(onlineMembers ?? 0) > 0}
             className="accent-teal top-6 -left-3 sm:-left-8"
             floatDelay="0s"
           />
@@ -128,6 +138,8 @@ export async function Hero() {
             icon={<Users className="size-3.5" />}
             value={fmt(totalMembers)}
             caption="Members"
+            motion="breathe"
+            active={totalMembers !== null}
             className="accent-blue top-[36%] -right-3 sm:-right-8"
             floatDelay="-2.5s"
           />
@@ -136,6 +148,8 @@ export async function Hero() {
             icon={<Mic className="size-3.5" />}
             value={voiceCount.toLocaleString("en")}
             caption="In voice"
+            motion="ring"
+            active={voiceCount > 0}
             className="accent-violet bottom-8 -right-3 sm:-right-6"
             floatDelay="-5s"
           />

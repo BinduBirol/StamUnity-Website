@@ -32,6 +32,9 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-wave: wave 1.6s ease-in-out infinite;
   --animate-spin-slow: spin-slow 90s linear infinite;
+  --animate-beat: beat 1.4s ease-in-out infinite;
+  --animate-ring: ring 2s ease-out infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
   --animate-orbit: spin-slow 60s linear infinite;
   --animate-orbit-reverse: spin-slow 80s linear infinite reverse;
 
@@ -60,6 +63,38 @@
     }
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes beat {
+    0%,
+    40%,
+    100% {
+      transform: scale(1);
+    }
+    20% {
+      transform: scale(1.18);
+    }
+    30% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
     }
   }
   @keyframes wave {
