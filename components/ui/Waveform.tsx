@@ -16,37 +16,43 @@ const compactBars = [
 ];
 
 /** Denser, organic-looking bars for the full-width variant (deterministic, so SSR-safe). */
-const fillBars = Array.from({ length: 30 }, (_, i) => ({
-  h: 28 + Math.round(72 * Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.27 + 0.4))),
-  color: palette[i % palette.length],
-}));
+const makeFillBars = (count: number) =>
+  Array.from({ length: count }, (_, i) => ({
+    h: 28 + Math.round(72 * Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.27 + 0.4))),
+    color: palette[i % palette.length],
+  }));
 
 interface WaveformProps {
   className?: string;
   /** Animate the bars. When false the wave rests flat and dim. */
   active?: boolean;
-  /** Stretch across the full width of the parent, with more, finer bars. */
+  /**
+   * Stretch to exactly the width of the parent, without making the parent wider.
+   * Bars share the space evenly, so the wave follows whatever sets the parent's width (e.g. a line of text).
+   */
   fill?: boolean;
+  /** Number of bars in `fill` mode. Pick roughly parent width ÷ 6px. */
+  bars?: number;
 }
 
 /**
  * Decorative sound-wave in the logo's five colours. Hidden from assistive tech;
  * motion stops for reduced-motion users.
  */
-export function Waveform({ className, active = true, fill = false }: WaveformProps) {
-  const bars = fill ? fillBars : compactBars;
+export function Waveform({ className, active = true, fill = false, bars: barCount = 30 }: WaveformProps) {
+  const bars = fill ? makeFillBars(barCount) : compactBars;
 
   return (
     <div
       aria-hidden
-      className={cn("flex items-center", fill ? "h-10 w-full gap-[3px]" : "h-8 gap-[3px]", className)}
+      className={cn("flex items-center", fill ? "h-10 w-0 min-w-full gap-[3px]" : "h-8 gap-[3px]", className)}
     >
       {bars.map((bar, index) => (
         <span
           key={index}
           className={cn(
             "origin-center rounded-full",
-            fill ? "min-w-[2px] flex-1" : "w-[3px]",
+            fill ? "min-w-0 flex-1" : "w-[3px]",
             active ? "animate-wave" : "opacity-40",
             bar.color,
           )}

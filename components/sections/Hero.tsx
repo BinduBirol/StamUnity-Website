@@ -31,6 +31,8 @@ function CardLink({ label, className, style, children }: { label: string; classN
 export async function Hero() {
   const { totalMembers, onlineMembers, inVoice } = await getDiscordLiveStats();
   const onlineActive = (onlineMembers ?? 0) > 0;
+  /** Card width follows its text, so scale the bar count to the text: ~62px of label + ~8.5px per digit. */
+  const waveBars = Math.max(10, Math.round((62 + 8.5 * String(onlineMembers ?? 0).length) / 6));
   const voiceCount = inVoice ?? 0;
   const voiceActive = voiceCount > 0;
 
@@ -105,9 +107,9 @@ export async function Hero() {
           {onlineMembers !== null && (
             <CardLink
               label={`${onlineMembers.toLocaleString("en")} active`}
-              className="top-6 -left-3 w-48 animate-float p-4 sm:-left-8 sm:w-52"
+              className="top-6 -left-3 animate-float p-4 sm:-left-8"
             >
-              <p className="flex items-center gap-2 text-sm font-semibold">
+              <p className="flex items-center gap-2 text-sm font-semibold whitespace-nowrap">
                 {onlineActive && (
                   <span aria-hidden className="relative flex size-2">
                     <span className="absolute inset-0 animate-ping rounded-full bg-teal-500/60" />
@@ -116,7 +118,7 @@ export async function Hero() {
                 )}
                 {onlineMembers.toLocaleString("en")} active
               </p>
-              <Waveform fill className="mt-3" active={onlineActive} />
+              <Waveform fill bars={waveBars} className="mt-3" active={onlineActive} />
             </CardLink>
           )}
 
