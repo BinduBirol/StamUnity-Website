@@ -4,11 +4,13 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { JoinButton } from "@/components/ui/JoinButton";
+import { SpeakingIndicator } from "@/components/ui/SpeakingIndicator";
 import { Waveform } from "@/components/ui/Waveform";
 import { getDiscordLiveStats } from "@/lib/discord";
 
 export async function Hero() {
-  const { totalMembers, inVoice } = await getDiscordLiveStats();
+  const { totalMembers, onlineMembers, inVoice } = await getDiscordLiveStats();
+  const onlineActive = (onlineMembers ?? 0) > 0;
   const voiceActive = (inVoice ?? 0) > 0;
 
   return (
@@ -58,13 +60,29 @@ export async function Hero() {
           </div>
 
           <div className="absolute top-6 -left-3 animate-float rounded-2xl border border-line bg-surface p-4 shadow-lg shadow-brand-900/10 sm:-left-8 dark:shadow-none">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
-              {voiceActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
-              Voice room{voiceActive ? ` · ${inVoice} talking now` : ""}
-            </p>
+            <p className="text-xs font-semibold text-muted">Voice room</p>
             <p className="mt-0.5 text-sm font-semibold">Open conversation</p>
-            <Waveform className="mt-3" active={voiceActive} />
+            {onlineMembers !== null && (
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-muted">
+                {onlineActive && <span aria-hidden className="size-2 rounded-full bg-teal-500" />}
+                {onlineMembers.toLocaleString("en")} online
+              </p>
+            )}
+            <Waveform className="mt-3" active={onlineActive} />
           </div>
+
+          {inVoice !== null && (
+            <div
+              className="accent-violet absolute top-10 -right-3 flex animate-float items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg shadow-brand-900/10 sm:-right-6 dark:shadow-none"
+              style={{ animationDelay: "-3s" }}
+            >
+              <SpeakingIndicator active={voiceActive} />
+              <div>
+                <p className="text-base leading-tight font-bold">{inVoice.toLocaleString("en")} in voice</p>
+                <p className="text-xs text-muted">{voiceActive ? "talking now" : "rooms are quiet"}</p>
+              </div>
+            </div>
+          )}
 
           <div className="accent-teal absolute -right-3 bottom-8 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg shadow-brand-900/10 sm:-right-6 dark:shadow-none">
             <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">

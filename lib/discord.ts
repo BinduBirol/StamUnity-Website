@@ -12,8 +12,8 @@ import { siteConfig } from "@/lib/site";
  */
 
 const DISCORD_API = "https://discord.com/api/v10";
-/** Seconds Next.js caches each Discord response. Discord itself caches for ~1 minute. */
-const REVALIDATE_SECONDS = 60;
+/** Seconds Next.js caches each Discord response. Discord itself caches the widget for ~1 minute. */
+const REVALIDATE_SECONDS = 30;
 const TIMEOUT_MS = 6000;
 
 export interface DiscordVoiceChannel {
