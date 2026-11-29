@@ -31,7 +31,7 @@ export default function CommunityPage() {
           id="dashboard-title"
           eyebrow="Dashboard"
           title="Live from Discord"
-          description="Member and voice-room numbers update automatically. Growth, activity and practice-session stats will appear here once they’re connected."
+          description="Member and voice-room numbers update automatically, straight from our Discord server."
         />
         <div className="mt-12">
           <Suspense fallback={<DashboardSkeleton />}>

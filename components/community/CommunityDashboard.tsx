@@ -1,14 +1,14 @@
 import { getCommunityStats } from "@/lib/api/community";
 import { DashboardError } from "@/components/community/DashboardStates";
 import { LiveDiscordPanels } from "@/components/community/LiveDiscordPanels";
-import { DashboardPlaceholder } from "@/components/community/DashboardPlaceholder";
 import { StatsView } from "@/components/community/StatsView";
 
 /**
  * Async Server Component. One data-fetching call, three explicit states:
- *  - ok             → live statistics
+ *  - ok             → live statistics from the community API
  *  - error          → error state
- *  - not-configured → live Discord panels (members, voice) + "coming soon" for the rest
+ *  - not-configured → the two live Discord cards (members, voice). No placeholders:
+ *                     growth and activity need stored history, so they stay hidden until an API exists.
  */
 export async function CommunityDashboard() {
   const result = await getCommunityStats();
@@ -20,9 +20,9 @@ export async function CommunityDashboard() {
       return <DashboardError message={result.message} />;
     default:
       return (
-        <DashboardPlaceholder exclude={["members", "voice"]}>
+        <ul className="grid gap-5 md:grid-cols-2">
           <LiveDiscordPanels />
-        </DashboardPlaceholder>
+        </ul>
       );
   }
 }

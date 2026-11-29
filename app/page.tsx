@@ -5,6 +5,7 @@ import { CommunityPreview } from "@/components/sections/CommunityPreview";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { Hero } from "@/components/sections/Hero";
 import { PhilosophySection } from "@/components/sections/PhilosophySection";
+import { EventsSpotlight } from "@/components/sections/EventsSpotlight";
 
 export const metadata = buildMetadata({
   title: { absolute: "StamUnity — Online Community for People Who Stutter" },
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Hero />
       <AboutSection />
       <ActivitiesSection />
+      <EventsSpotlight />
       <PhilosophySection />
       <CommunityPreview />
       <CtaBanner />
