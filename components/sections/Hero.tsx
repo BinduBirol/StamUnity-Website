@@ -85,16 +85,22 @@ export async function Hero() {
           {onlineMembers !== null && (
             <CardLink
               label={`${onlineMembers.toLocaleString("en")} online now`}
-              className="top-6 -left-3 animate-float p-4 sm:-left-8"
+              className="accent-teal top-6 -left-3 min-w-48 animate-float px-4 py-3.5 sm:-left-8"
             >
-              <p className="flex items-center gap-2 text-lg font-bold whitespace-nowrap">
-                {onlineActive && (
-                  <span aria-hidden className="relative flex size-2.5">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-teal-500/60" />
-                    <span className="relative size-2.5 rounded-full bg-teal-500" />
-                  </span>
-                )}
-                {onlineMembers.toLocaleString("en")} online now
+              <p className="flex items-center gap-2 text-xs font-bold tracking-wider text-accent uppercase">
+                <span aria-hidden className="relative flex size-2.5">
+                  {onlineActive && <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />}
+                  <span className={`relative size-2.5 rounded-full bg-accent ${onlineActive ? "" : "opacity-40"}`} />
+                </span>
+                Online now
+              </p>
+              <p className="mt-1.5 flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="text-3xl leading-none font-extrabold tabular-nums">
+                  {onlineMembers.toLocaleString("en")}
+                </span>
+                <span className="text-sm text-muted">
+                  {totalMembers === null ? "members" : `of ${totalMembers.toLocaleString("en")} members`}
+                </span>
               </p>
               <ActivityIndicator className="mt-3" active={onlineActive} />
             </CardLink>
