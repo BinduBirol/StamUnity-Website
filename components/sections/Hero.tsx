@@ -106,7 +106,7 @@ export async function Hero() {
 
           {onlineMembers !== null && (
             <CardLink
-              label={`${onlineMembers.toLocaleString("en")} active now`}
+              label={`${onlineMembers.toLocaleString("en")} online now`}
               className="top-6 -left-3 animate-float p-4 sm:-left-8"
             >
               <p className="flex items-center gap-2 text-lg font-bold whitespace-nowrap">
@@ -116,7 +116,7 @@ export async function Hero() {
                     <span className="relative size-2.5 rounded-full bg-teal-500" />
                   </span>
                 )}
-                {onlineMembers.toLocaleString("en")} active now
+                {onlineMembers.toLocaleString("en")} online now
               </p>
               <Waveform fill bars={waveBars} className="mt-3" active={onlineActive} />
             </CardLink>
