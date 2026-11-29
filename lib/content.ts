@@ -215,15 +215,6 @@ export const activities: Activity[] = [
       "Peer support complements — it does not replace — professional speech therapy or mental-health care.",
     ],
     goodFor: "Knowing you are not the only one.",
-    screenshots: [
-      {
-        src: "/images/activities/peer-support.png",
-        width: 1000,
-        height: 800,
-        alt: "Discord screenshot of a StamUnity resources forum. It lists articulation training posts, each focused on a different group of starting sounds and tagged for practice at home.",
-        caption: "A shared library of articulation exercises and practice resources.",
-      },
-    ],
   },
 ];
 
