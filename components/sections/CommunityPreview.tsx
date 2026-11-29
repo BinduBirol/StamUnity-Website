@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { DiscordPreview } from "@/components/sections/DiscordPreview";
-import { DiscordLiveStats } from "@/components/sections/DiscordLiveStats";
 
 export function CommunityPreview() {
   return (
@@ -17,8 +16,6 @@ export function CommunityPreview() {
       <div className="mt-12">
         <DiscordPreview />
       </div>
-
-      <DiscordLiveStats />
 
       <div className="mt-8">
         <ButtonLink href="/community" variant="secondary" icon={<ArrowRight aria-hidden className="size-4" />}>

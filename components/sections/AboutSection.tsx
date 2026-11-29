@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Globe } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { whoIsWelcome } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -47,11 +47,6 @@ export function AboutSection() {
               </li>
             ))}
           </ul>
-          <p className="mt-7 flex items-start gap-3 border-t border-line pt-6 text-sm text-muted">
-            <Globe aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600 dark:text-brand-300" />
-            Members join from many countries and speak many languages — StamUnity isn’t tied to any one
-            region or culture.
-          </p>
         </div>
       </div>
     </Section>

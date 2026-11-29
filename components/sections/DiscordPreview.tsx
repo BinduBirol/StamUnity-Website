@@ -688,11 +688,6 @@ export function DiscordPreview() {
                     </div>
                 </div>
             </div>
-
-            <figcaption className="mt-4 text-sm text-muted">
-                An illustrative preview of the StamUnity Discord server, based on its real channels, bot
-                prompts and events. Names are placeholders and no real member data is shown.
-            </figcaption>
         </figure>
     );
 }

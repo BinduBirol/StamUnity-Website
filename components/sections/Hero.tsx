@@ -45,14 +45,6 @@ export async function Hero() {
               Explore Activities
             </ButtonLink>
           </div>
-
-          <ul className="mt-7 flex flex-wrap gap-2 text-sm text-muted">
-            {["Listening is always welcome", "Join with your mic off if you like"].map((note) => (
-              <li key={note} className="rounded-full border border-line bg-surface/70 px-3 py-1">
-                {note}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
