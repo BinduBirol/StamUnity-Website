@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ActivityIndicator } from "@/components/ui/ActivityIndicator";
 import { ButtonLink } from "@/components/ui/Button";
@@ -106,31 +106,19 @@ export async function Hero() {
             </CardLink>
           )}
 
-          {voiceActive && (
-            <CardLink
-              label={`${voiceCount} in voice`}
-              className="accent-violet top-10 -right-3 flex animate-float items-center gap-3 px-4 py-3 sm:-right-6"
-              style={{ animationDelay: "-3s" }}
-            >
-              <SpeakingIndicator active />
-              <div>
-                <p className="text-base leading-tight font-bold">{voiceCount.toLocaleString("en")} in voice</p>
-                <p className="text-xs text-muted">talking now</p>
-              </div>
-              <Waveform className="ml-1" />
-            </CardLink>
-          )}
-
           <CardLink
-            label={totalMembers === null ? "Join the community" : `${totalMembers.toLocaleString("en")} members`}
-            className="accent-teal -right-3 bottom-8 flex items-center gap-3 px-4 py-3 sm:-right-6"
+            label={`${voiceCount} in voice`}
+            className="accent-violet -right-3 bottom-8 flex animate-float items-center gap-3 px-4 py-3 sm:-right-6"
+            style={{ animationDelay: "-3s" }}
           >
-            <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent">
-              <Users aria-hidden className="size-4" />
-            </span>
-            <p className="text-base font-bold">
-              {totalMembers === null ? "Take your time." : `${totalMembers.toLocaleString("en")} members`}
-            </p>
+            <SpeakingIndicator active={voiceActive} />
+            <div>
+              <p className="text-base leading-tight font-bold whitespace-nowrap">
+                {voiceCount.toLocaleString("en")} in voice
+              </p>
+              <p className="text-xs text-muted">{voiceActive ? "talking now" : "be the first to join"}</p>
+            </div>
+            <Waveform className="ml-1" active={voiceActive} />
           </CardLink>
         </div>
       </Container>
