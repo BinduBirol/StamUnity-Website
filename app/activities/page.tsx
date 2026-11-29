@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Check } from "lucide-react";
 import { accentClass } from "@/lib/accent";
 import { activities } from "@/lib/content";
@@ -26,7 +27,7 @@ export default function ActivitiesPage() {
       />
 
       <Container className="py-8 sm:py-12">
-        {activities.map(({ slug, title, description, details, goodFor, icon: Icon, accent }, index) => (
+        {activities.map(({ slug, title, description, details, goodFor, icon: Icon, accent, screenshot }, index) => (
           <article
             key={slug}
             id={slug}
@@ -63,6 +64,24 @@ export default function ActivitiesPage() {
                 <span className="font-semibold">Good for: </span>
                 <span className="text-muted">{goodFor}</span>
               </p>
+
+              {screenshot && (
+                <figure className="mt-8">
+                  <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-lg shadow-brand-900/10 dark:shadow-none">
+                    <Image
+                      src={screenshot.src}
+                      alt={screenshot.alt}
+                      width={screenshot.width}
+                      height={screenshot.height}
+                      sizes="(min-width: 1024px) 600px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  {screenshot.caption && (
+                    <figcaption className="mt-3 text-center text-sm text-muted">{screenshot.caption}</figcaption>
+                  )}
+                </figure>
+              )}
             </div>
           </article>
         ))}
