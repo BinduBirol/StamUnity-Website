@@ -54,25 +54,34 @@ function inviteCode(url: string): string | null {
   return match?.[1] ?? null;
 }
 
-async function getJson<T>(url: string): Promise<T | null> {
+async function getJson<T>(url: string, init: RequestInit = {}): Promise<T | null> {
+  const label = url.split("?")[0];
   try {
     const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      next: { revalidate: REVALIDATE_SECONDS },
+      ...init,
+      headers: { Accept: "application/json", ...init.headers },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      console.error(`[discord] ${label} -> HTTP ${response.status}`);
+      return null;
+    }
     return (await response.json()) as T;
-  } catch {
+  } catch (error) {
+    console.error(`[discord] ${label} failed:`, error instanceof Error ? error.message : error);
     return null;
   }
 }
 
-export async function getDiscordLiveStats(): Promise<DiscordLiveStats> {
-  const code = inviteCode(siteConfig.discordInviteUrl);
+/**
+ * Reads the live numbers from Discord. Safe to call on the server or in the browser; `init` lets the
+ * caller add fetch options (server: cache hints and a User-Agent, which browsers do not allow).
+ */
+export async function loadDiscordLiveStats(inviteUrl: string, init: RequestInit = {}): Promise<DiscordLiveStats> {
+  const code = inviteCode(inviteUrl);
   if (!code) return EMPTY;
 
-  const invite = await getJson<InviteResponse>(`${DISCORD_API}/invites/${code}?with_counts=true`);
+  const invite = await getJson<InviteResponse>(`${DISCORD_API}/invites/${code}?with_counts=true`, init);
   if (!invite) return EMPTY;
 
   const stats: DiscordLiveStats = {
@@ -84,7 +93,7 @@ export async function getDiscordLiveStats(): Promise<DiscordLiveStats> {
   const guildId = invite.guild?.id ?? invite.guild_id;
   if (!guildId) return stats;
 
-  const widget = await getJson<WidgetResponse>(`${DISCORD_API}/guilds/${guildId}/widget.json`);
+  const widget = await getJson<WidgetResponse>(`${DISCORD_API}/guilds/${guildId}/widget.json`, init);
   if (!widget) return stats; // widget disabled → voice stays null
 
   const names = new Map((widget.channels ?? []).map((channel) => [channel.id, channel.name]));
@@ -100,4 +109,17 @@ export async function getDiscordLiveStats(): Promise<DiscordLiveStats> {
     inVoice: voiceChannels.reduce((sum, channel) => sum + channel.count, 0),
     voiceChannels,
   };
+}
+
+/** Discord asks API clients to identify themselves; some hosts get blocked without it. Server only. */
+export const SERVER_FETCH_INIT: RequestInit = {
+  headers: { "User-Agent": `DiscordBot (${siteConfig.url}, 1.0)` },
+};
+
+/** Server-side read used when a page renders (cached for `REVALIDATE_SECONDS` where the host supports it). */
+export function getDiscordLiveStats(): Promise<DiscordLiveStats> {
+  return loadDiscordLiveStats(siteConfig.discordInviteUrl, {
+    ...SERVER_FETCH_INIT,
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
 }
