@@ -31,8 +31,8 @@ function CardLink({ label, className, style, children }: { label: string; classN
 export async function Hero() {
   const { totalMembers, onlineMembers, inVoice } = await getDiscordLiveStats();
   const onlineActive = (onlineMembers ?? 0) > 0;
-  /** Card width follows its text, so scale the bar count to the text: ~62px of label + ~8.5px per digit. */
-  const waveBars = Math.max(10, Math.round((62 + 8.5 * String(onlineMembers ?? 0).length) / 6));
+  /** Card width follows its text, so scale the bar count to the text: ~112px of label + ~11px per digit. */
+  const waveBars = Math.max(10, Math.round((112 + 11 * String(onlineMembers ?? 0).length) / 6));
   const voiceCount = inVoice ?? 0;
   const voiceActive = voiceCount > 0;
 
@@ -106,17 +106,17 @@ export async function Hero() {
 
           {onlineMembers !== null && (
             <CardLink
-              label={`${onlineMembers.toLocaleString("en")} active`}
+              label={`${onlineMembers.toLocaleString("en")} active now`}
               className="top-6 -left-3 animate-float p-4 sm:-left-8"
             >
-              <p className="flex items-center gap-2 text-sm font-semibold whitespace-nowrap">
+              <p className="flex items-center gap-2 text-lg font-bold whitespace-nowrap">
                 {onlineActive && (
-                  <span aria-hidden className="relative flex size-2">
+                  <span aria-hidden className="relative flex size-2.5">
                     <span className="absolute inset-0 animate-ping rounded-full bg-teal-500/60" />
-                    <span className="relative size-2 rounded-full bg-teal-500" />
+                    <span className="relative size-2.5 rounded-full bg-teal-500" />
                   </span>
                 )}
-                {onlineMembers.toLocaleString("en")} active
+                {onlineMembers.toLocaleString("en")} active now
               </p>
               <Waveform fill bars={waveBars} className="mt-3" active={onlineActive} />
             </CardLink>
