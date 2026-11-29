@@ -32,6 +32,7 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-wave: wave 1.6s ease-in-out infinite;
   --animate-speak: speak 1.8s ease-out infinite;
+  --animate-typing: typing 1.2s ease-in-out infinite;
   --animate-spin-slow: spin-slow 90s linear infinite;
 
   @keyframes fade-up {
@@ -69,6 +70,18 @@
     100% {
       transform: scale(2.1);
       opacity: 0;
+    }
+  }
+  @keyframes typing {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
     }
   }
   @keyframes wave {

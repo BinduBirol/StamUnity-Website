@@ -2,11 +2,11 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { ActivityIndicator } from "@/components/ui/ActivityIndicator";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { JoinButton } from "@/components/ui/JoinButton";
 import { SpeakingIndicator } from "@/components/ui/SpeakingIndicator";
-import { Waveform } from "@/components/ui/Waveform";
 import { getDiscordLiveStats } from "@/lib/discord";
 import { siteConfig } from "@/lib/site";
 
@@ -31,8 +31,6 @@ function CardLink({ label, className, style, children }: { label: string; classN
 export async function Hero() {
   const { totalMembers, onlineMembers, inVoice } = await getDiscordLiveStats();
   const onlineActive = (onlineMembers ?? 0) > 0;
-  /** Card width follows its text, so scale the bar count to the text: ~112px of label + ~11px per digit. */
-  const waveBars = Math.max(10, Math.round((112 + 11 * String(onlineMembers ?? 0).length) / 6));
   const voiceCount = inVoice ?? 0;
   const voiceActive = voiceCount > 0;
 
@@ -118,7 +116,7 @@ export async function Hero() {
                 )}
                 {onlineMembers.toLocaleString("en")} online now
               </p>
-              <Waveform fill bars={waveBars} className="mt-3" active={onlineActive} />
+              <ActivityIndicator className="mt-3" active={onlineActive} />
             </CardLink>
           )}
 
