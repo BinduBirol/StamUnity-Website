@@ -74,7 +74,7 @@ Colours use semantic tokens (`bg-page`, `bg-surface`, `text-fg`, `text-muted`, `
 - **Photography:** `components/ui/ImagePlaceholder.tsx` renders a neutral placeholder. Add licensed photos to `public/images/` and pass `src="/images/your-file.jpg"` (the hero is in `components/sections/Hero.tsx`). Keep the descriptive `alt` text accurate.
 - **Social links:** set the URLs in `lib/site.ts` (`siteConfig.social`). Entries left as `"#"` render as "coming soon" and are left out of the structured data.
 - **Founding story:** `/about` describes how the community works but makes no claims about its history. Add one if you wish.
-- **Logo and icons:** `public/logo-mark.png` is the transparent logo mark used in the header and hero. `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`, `public/logo.png`, `public/icon-*.png` and `app/opengraph-image.png` were generated from it. If you get a vector (SVG) version of the logo, swap it in for sharper results at large sizes.
+- **Logo and icons:** `public/logo-mark.png` is the transparent logo mark used in the header and hero, and `public/logo-mark-dark.png` is its dark-background variant (light speech bubble). `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`, `public/logo.png`, `public/icon-*.png` and `app/opengraph-image.png` were generated from it. If you get a vector (SVG) version of the logo, swap it in for sharper results at large sizes.
 
 ## Connecting the community dashboard later
 

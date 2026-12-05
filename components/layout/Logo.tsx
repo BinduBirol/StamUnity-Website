@@ -2,18 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
-/** The StamUnity logo mark (transparent PNG, works on light and dark). */
+/** The StamUnity logo mark (transparent PNG, with a light-bubble variant for dark mode). */
 export function LogoMark({ className, size = 36 }: { className?: string; size?: number }) {
   return (
-    <Image
-      src="/logo-mark.png"
-      alt=""
-      aria-hidden
-      width={size}
-      height={size}
-      className={cn("shrink-0", className)}
-      style={{ width: size, height: size }}
-    />
+    <>
+      {[
+        { src: "/logo-mark.png", theme: "dark:hidden" },
+        { src: "/logo-mark-dark.png", theme: "hidden dark:block" },
+      ].map(({ src, theme }) => (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden
+          width={size}
+          height={size}
+          className={cn("shrink-0", theme, className)}
+          style={{ width: size, height: size }}
+        />
+      ))}
+    </>
   );
 }
 

@@ -72,12 +72,21 @@ export function HeroLogoStage() {
       <div className="absolute inset-[20%] animate-float">
         <Image
           src="/logo-mark.png"
-          alt="StamUnity logo: five colourful figures in a circle shaped like a speech bubble"
+          alt="StamUnity logo: three people above a speech bubble with a sound wave inside"
           width={768}
           height={768}
           priority
           sizes="(min-width: 1024px) 400px, 70vw"
-          className="h-full w-full object-contain drop-shadow-[0_12px_24px_rgba(47,111,202,0.25)]"
+          className="h-full w-full object-contain dark:hidden drop-shadow-[0_12px_24px_rgba(47,111,202,0.25)]"
+        />
+        <Image
+          src="/logo-mark-dark.png"
+          alt="StamUnity logo: three people above a speech bubble with a sound wave inside"
+          width={768}
+          height={768}
+          priority
+          sizes="(min-width: 1024px) 400px, 70vw"
+          className="hidden h-full w-full object-contain dark:block drop-shadow-[0_12px_24px_rgba(47,111,202,0.25)]"
         />
       </div>
     </div>

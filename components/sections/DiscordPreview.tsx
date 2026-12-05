@@ -540,7 +540,7 @@ export function DiscordPreview() {
                     <div
                         className="flex h-12 shrink-0 items-center justify-between border-b border-[#1e1f22] px-4 text-[15px] font-semibold text-[#f2f3f5]">
             <span className="flex items-center gap-2">
-              <Image src="/logo-mark.png" alt="" width={20} height={20} className="size-5"/>
+              <Image src="/logo-mark-dark.png" alt="" width={20} height={20} className="size-5"/>
               StamUnity
             </span>
                         <ChevronDown className="size-4 text-[#b5bac1]"/>
