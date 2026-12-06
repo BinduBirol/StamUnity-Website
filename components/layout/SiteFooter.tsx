@@ -92,7 +92,10 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.{" "}
+            <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-fg">
+              Terms of Service
+            </Link>
           </p>
           <p className="max-w-lg">
             StamUnity is a peer community. It does not provide speech therapy or medical advice.
