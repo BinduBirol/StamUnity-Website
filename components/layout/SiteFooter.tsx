@@ -95,6 +95,9 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.{" "}
             <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-fg">
               Terms of Service
+            </Link>{" "}
+            <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-fg">
+              Privacy Policy
             </Link>
           </p>
           <p className="max-w-lg">

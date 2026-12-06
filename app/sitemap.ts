@@ -11,5 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: item.href === "/join" ? 0.9 : 0.7,
     })),
     { url: absoluteUrl("/terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/privacy"), changeFrequency: "yearly", priority: 0.3 },
   ];
 }
