@@ -14,7 +14,7 @@ export function PhilosophySection() {
         <p className="mb-4 text-sm font-semibold tracking-wide text-brand-600 uppercase dark:text-brand-300">
           Our philosophy
         </p>
-        <h2 id="philosophy-title" className="max-w-2xl text-3xl font-bold sm:text-4xl lg:text-[2.75rem]">
+        <h2 id="philosophy-title" className="max-w-2xl text-2xl font-bold sm:text-3xl lg:text-4xl">
           Speaking isn’t a performance. It’s a connection.
         </h2>
 
@@ -32,7 +32,7 @@ export function PhilosophySection() {
                 >
                   {index + 1}
                 </span>
-                <h3 className="mt-5 text-xl font-bold">{title}</h3>
+                <h3 className="mt-5 text-lg font-bold">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted dark:text-brand-100/75">{text}</p>
               </li>
             );

@@ -29,14 +29,14 @@ export function CtaBanner({
           />
           <div className="relative">
             <Waveform className="mx-auto mb-6 justify-center" />
-            <h2 id="cta-title" className="text-4xl font-extrabold sm:text-5xl">
+            <h2 id="cta-title" className="text-3xl font-extrabold sm:text-4xl">
               {title}
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-brand-100/90">{description}</p>
+            <p className="mx-auto mt-4 max-w-xl text-base text-brand-100/90">{description}</p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <JoinButton size="lg" variant="inverse" />
+              <JoinButton variant="inverse" />
               {showSecondary && (
-                <ButtonLink href="/join" size="lg" variant="ghost" className="text-white hover:bg-white/10">
+                <ButtonLink href="/join" variant="ghost" className="text-white hover:bg-white/10">
                   What to expect
                 </ButtonLink>
               )}

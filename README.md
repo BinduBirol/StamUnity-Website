@@ -29,6 +29,8 @@ Set these in `.env.local` (and in your hosting provider's environment settings):
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph, JSON-LD. No trailing slash. |
 | `NEXT_PUBLIC_DISCORD_INVITE_URL` | Target of every "Join StamUnity" button. |
 | `NEXT_PUBLIC_COMMUNITY_API_URL` | Optional. Base URL of the future community API. Leave empty for now. |
+| `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID` | Secrets (never commit). Let the server read events and the public channel guide. |
+| `DISCORD_ACTIVITY_CHANNEL_ID` | Secret/config. Public text channel whose latest messages appear as "Live from Discord" on the homepage. Needs the bot to have View Channel + Read Message History and the Message Content intent. Webhooks can't be used (they can't read). |
 
 `NEXT_PUBLIC_*` values are inlined at build time, so **rebuild after changing them**.
 

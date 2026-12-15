@@ -24,7 +24,7 @@ export function ActivitiesSection() {
               <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-soft text-accent">
                 <Icon aria-hidden className="size-6" strokeWidth={1.75} />
               </span>
-              <h3 className="mt-5 text-xl font-bold tracking-tight">
+              <h3 className="mt-5 text-lg font-bold tracking-tight">
                 <Link
                   href={`/activities#${slug}`}
                   className="after:absolute after:inset-0 after:rounded-3xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--ring)]"

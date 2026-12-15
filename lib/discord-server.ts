@@ -208,3 +208,26 @@ export async function getDiscordServerInfo(): Promise<DiscordServerInfo | null> 
       .map(([name, group]) => ({ name, channels: group.channels })),
   };
 }
+
+/**
+ * Is this one channel visible to a normal member (@everyone) and not NSFW?
+ * Used to make sure the homepage never shows messages from a private channel.
+ */
+export async function isChannelPublic(channelId: string): Promise<boolean> {
+  const token = process.env.DISCORD_BOT_TOKEN;
+  const guildId = process.env.DISCORD_GUILD_ID;
+  if (!token || !guildId || !/^\d{17,20}$/.test(guildId)) return false;
+
+  const [channels, roles] = await Promise.all([
+    getJson<RawChannel[]>(`/guilds/${guildId}/channels`, token),
+    getJson<RawRole[]>(`/guilds/${guildId}/roles`, token),
+  ]);
+  if (!channels || !roles) return false;
+
+  const channel = channels.find((item) => item.id === channelId);
+  if (!channel || channel.nsfw || KIND_BY_TYPE[channel.type] !== "text") return false;
+
+  const everyoneRole = roles.find((role) => role.id === guildId);
+  const byId = new Map(channels.map((item) => [item.id, item]));
+  return everyoneCanView(guildId, channel, byId, BigInt(everyoneRole?.permissions ?? "0"));
+}

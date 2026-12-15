@@ -13,7 +13,7 @@ export function AboutSection() {
             eyebrow="About StamUnity"
             title="A community built around taking your time"
           />
-          <div className="mt-6 space-y-5 text-lg text-muted">
+          <div className="mt-5 space-y-4 text-base text-muted">
             <p>
               StamUnity is an online community for people who stutter, hosted on Discord. Members talk
               in voice and video rooms, practise speaking together and share what stuttering is really
@@ -36,7 +36,7 @@ export function AboutSection() {
         </div>
 
         <div className="self-center rounded-3xl border border-line bg-surface p-7 sm:p-9">
-          <h3 className="text-xl font-bold">Who is welcome</h3>
+          <h3 className="text-lg font-bold">Who is welcome</h3>
           <ul className="mt-6 space-y-4">
             {whoIsWelcome.map((item) => (
               <li key={item} className="flex items-start gap-3">

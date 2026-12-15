@@ -24,7 +24,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("scroll-mt-20 py-20 sm:py-28", tone === "muted" && "bg-surface-muted", className)}
+      className={cn("scroll-mt-20 py-16 sm:py-20", tone === "muted" && "bg-surface-muted", className)}
     >
       <Container size={containerSize}>{children}</Container>
     </section>
@@ -58,10 +58,10 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <Tag id={id} className="text-3xl font-bold sm:text-4xl lg:text-[2.75rem]">
+      <Tag id={id} className="text-2xl font-bold sm:text-3xl lg:text-4xl">
         {title}
       </Tag>
-      {description && <p className="mt-5 text-lg text-muted">{description}</p>}
+      {description && <p className="mt-4 text-base text-muted">{description}</p>}
     </div>
   );
 }
