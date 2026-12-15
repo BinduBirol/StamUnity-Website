@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
+  // Google Search Console: replace the placeholder (or set NEXT_PUBLIC_GSC_VERIFICATION).
+  // Renders <meta name="google-site-verification" content="..." /> in the global <head>.
+  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "REPLACE_WITH_GSC_CODE" },
 };
 
 export const viewport: Viewport = {
