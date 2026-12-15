@@ -23,5 +23,12 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
-	}
+	},
+{
+  
+  "vars": {
+    "DISCORD_ACTIVITY_CHANNEL_ID": "1548374471730266222"
+  },
+  
+}
 }
